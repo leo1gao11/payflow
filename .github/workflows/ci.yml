@@ -15,5 +15,7 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - name: Pin Docker API version for Testcontainers
+        run: echo "api.version=1.44" > ~/.docker-java.properties
       - name: Build and test (Testcontainers uses the runner's Docker)
         run: mvn -B verify
